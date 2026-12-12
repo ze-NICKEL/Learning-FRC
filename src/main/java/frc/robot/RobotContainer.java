@@ -74,7 +74,7 @@ public class RobotContainer {
 
     driver.rightBumper().whileTrue(shooter.requestShoot());
 
-    operator.a().onTrue(shooter.changeShootAllowance());
+    driver.a().onTrue(shooter.changeShootAllowance());
   
 
   }
