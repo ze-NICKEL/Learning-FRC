@@ -29,12 +29,13 @@ public class TurretConstants {
     
             config.CurrentLimits.SupplyCurrentLimit = 35.0;
     
-            config.TorqueCurrent.PeakReverseTorqueCurrent = 0.0;
+            config.TorqueCurrent.PeakForwardTorqueCurrent = 35.0;
+            config.TorqueCurrent.PeakReverseTorqueCurrent = -35.0;
     
             config.Feedback.SensorToMechanismRatio = 43.5;
             
             config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-            config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
+            config.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
     
             config.ClosedLoopGeneral.ContinuousWrap = false;
 

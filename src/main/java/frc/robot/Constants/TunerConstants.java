@@ -276,15 +276,15 @@ public ZONE getZone(Pose2d currentPose) {
         return Alliance.Blue; 
     }
 
-    public static Rotation2d getTargetAngleRelativeToRobot(Pose2d robotPose, Translation2d targetPosition) {
+    public static Rotation2d getTargetAngleRelativeToRobot(Pose2d robotPose,Translation2d targetPosition) {
         double deltaX = targetPosition.getX() - robotPose.getX();
         double deltaY = targetPosition.getY() - robotPose.getY();
 
         double targetAngle = Math.atan2(deltaY, deltaX);
 
-        //targetAngle is in radians
+        Rotation2d fieldRelativeAngle = Rotation2d.fromRadians(targetAngle);
 
-        return new Rotation2d(robotPose.getRotation().getRadians() - targetAngle);
+        return fieldRelativeAngle.minus(robotPose.getRotation());
     }
 
 
