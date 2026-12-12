@@ -10,14 +10,14 @@ import edu.wpi.first.apriltag.AprilTagPoseEstimator.Config;
 
 public class IntakeConstants {
 
-    public int leftIntakeMotorID = 21;
-    public int rightIntakeMotorID = 22;
+    public int leftIntakeMotorID = 22;
+    public int rightIntakeMotorID = 21;
 
     public static double intakeVelocityRPS = 20;
 
 
-    public static int leftRetractID = 60;
-    public static int rightRetractID = 60;
+    public static int leftRetractID = 14;
+    public static int rightRetractID = 15;
 
 
     public static double retractDistance = -0.15;
