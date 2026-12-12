@@ -26,10 +26,7 @@ public class Shooter extends SubsystemBase {
     Follower rightShooterFollower = new Follower(leftShooterMotor.getDeviceID(), MotorAlignmentValue.Opposed);
     
     NetworkTable m_table = NetworkTableInstance.getDefault().getTable("Shooter");
-
-
     DoublePublisher m_flywheelVelPub = m_table.getDoubleTopic("Flywheel/CurrentRPS").publish();
-
 
     private final VelocityTorqueCurrentFOC flywheelRequest = new VelocityTorqueCurrentFOC(0.0);
 
@@ -99,8 +96,6 @@ public class Shooter extends SubsystemBase {
             desiredFlwheelRPS = TransferShootConstants.autoShootVelocity;
             setFlywheelVelRPS(desiredFlwheelRPS);
         }
-
-
     }
 
     public void setFlywheelVelRPS(double velocity) {

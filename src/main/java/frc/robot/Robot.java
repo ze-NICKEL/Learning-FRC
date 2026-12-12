@@ -60,22 +60,8 @@ public class Robot extends TimedRobot {
   @Override
   public void robotPeriodic() {
 
-   //`odometry.update()
-
-    
-
+    m_field.setRobotPose(m_drivetrain.getState().Pose);
     SmartDashboard.putData("Field", m_field);
-
-
-   /*  m_drivetrain.drive(new ChassisSpeeds(
-    -m_driverController.getLeftY() * 0.3,
-    -m_driverController.getLeftX() * 0.3,
-     -m_driverController.getRightX() * 0.3
-   
-    )); */
-
-
-   
     CommandScheduler.getInstance().run();
   }
 

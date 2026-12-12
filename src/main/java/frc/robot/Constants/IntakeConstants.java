@@ -16,7 +16,6 @@ public class IntakeConstants {
     public static double intakeVelocityRPS = 20;
 
 
-    //TODO: make opposed follower
     public static int leftRetractID = 60;
     public static int rightRetractID = 60;
 

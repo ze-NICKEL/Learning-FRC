@@ -41,7 +41,7 @@ public void periodic() {
 
     Pose2d robotPose = drivetrain.getState().Pose;
 
-    Translation2d targetPosition = SwerveConstants.redHub;
+    Translation2d targetPosition = TunerConstants.getTargetPosition();
 
     Rotation2d targetAngle =
         TunerConstants.getTargetAngleRelativeToRobot(
@@ -50,7 +50,6 @@ public void periodic() {
         );
 
     double turretRotations = targetAngle.getRotations();
-
     double currentRotations =
         turretMotor.getPosition().getValueAsDouble();
 
