@@ -14,15 +14,15 @@ public class IntakeConstants {
     public int rightIntakeMotorID = 22;
 
     public static double intakeVelocityRPS = 20;
-    
-    public static int leftRetractID = 40;
-    public static int rightRetractID = 40;
+
+
+    //TODO: make opposed follower
+    public static int leftRetractID = 60;
+    public static int rightRetractID = 60;
 
 
     public static double retractDistance = -0.15;
-
-
-    public static TalonFXConfiguration getIntakeMotorConfig(boolean isInverted) {
+    public static TalonFXConfiguration getIntakeMotorConfig() {
         TalonFXConfiguration config = new TalonFXConfiguration();
         Slot0Configs slot0 = config.Slot0;
 
@@ -42,13 +42,13 @@ public class IntakeConstants {
         config.MotorOutput.NeutralMode = NeutralModeValue.Coast;
         //config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 
-        config.MotorOutput.Inverted = isInverted ? InvertedValue.Clockwise_Positive : InvertedValue.CounterClockwise_Positive;
+        config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 
 
         return config;
     }
 
-    public static TalonFXConfiguration getRetractMotorConfiguration(boolean isInverted) {
+    public static TalonFXConfiguration getRetractMotorConfiguration() {
         TalonFXConfiguration config = new TalonFXConfiguration();
         Slot0Configs slot0 = config.Slot0;
 
@@ -74,7 +74,7 @@ public class IntakeConstants {
         config.MotorOutput.NeutralMode = NeutralModeValue.Coast;
         config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 
-        config.MotorOutput.Inverted = isInverted ? InvertedValue.Clockwise_Positive : InvertedValue.CounterClockwise_Positive;
+        config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 
 
         return config;

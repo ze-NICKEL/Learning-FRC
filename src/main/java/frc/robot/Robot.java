@@ -6,8 +6,10 @@
 package frc.robot;
 
 
+import com.ctre.phoenix6.hardware.CANcoder;
 import com.pathplanner.lib.auto.AutoBuilder;
 
+import edu.wpi.first.math.kinematics.SwerveDriveOdometry;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
@@ -34,7 +36,9 @@ public class Robot extends TimedRobot {
   CommandSwerveDrivetrain m_drivetrain;
 
   Shooter shooter;
-  
+
+
+
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
@@ -55,6 +59,10 @@ public class Robot extends TimedRobot {
 
   @Override
   public void robotPeriodic() {
+
+   //`odometry.update()
+
+    
 
     SmartDashboard.putData("Field", m_field);
 

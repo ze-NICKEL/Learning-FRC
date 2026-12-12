@@ -54,7 +54,6 @@ public class RobotContainer {
     SmartDashboard.putData("Auto Mode", autoChooser);
 
     configureBindings();
-
   }
 
   private void configureBindings() {
@@ -71,16 +70,19 @@ public class RobotContainer {
       })
     );
 
+    
+
     intake.setDefaultCommand(intake.stopIntake());
 
     shooter.setDefaultCommand(shooter.stopShootRequest());
 
     driver.rightTrigger().whileTrue(intake.fullIntake());
 
-    driver.leftBumper().whileTrue(shooter.requestShoot());
+    driver.rightBumper().whileTrue(shooter.requestShoot());
 
     operator.a().onTrue(shooter.changeShootAllowance());
   
+
   }
 
     /// HELPER FUNCTIONS \\\

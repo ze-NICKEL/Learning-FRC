@@ -36,7 +36,7 @@ public class TransferShootConstants {
         return config;
     }
 
-    public static TalonFXConfiguration getShooterMotorConfig(boolean isInverted) {
+    public static TalonFXConfiguration getShooterMotorConfig() {
         TalonFXConfiguration config = new TalonFXConfiguration();
         Slot0Configs slot0 = config.Slot0;
 
@@ -56,7 +56,8 @@ public class TransferShootConstants {
         config.MotorOutput.NeutralMode = NeutralModeValue.Coast;
         //config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 
-        config.MotorOutput.Inverted = isInverted ? InvertedValue.Clockwise_Positive : InvertedValue.CounterClockwise_Positive;
+        config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
+
         return config;
     }
 

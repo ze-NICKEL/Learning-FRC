@@ -11,6 +11,8 @@ public class TurretConstants {
 
     public static double turretMaxLimit =  200.0;
     public static double turretMinLimit = -200.0;
+
+    public static double GEAR_RATIO = 43.5;
     
     
         public static TalonFXConfiguration getTurretMotorConfig() {
@@ -18,12 +20,12 @@ public class TurretConstants {
     
             Slot0Configs slot0 = config.Slot0;
     
-            slot0.kP = 0;
-            slot0.kI = 0;
-            slot0.kD = 0;
-            slot0.kV = 0;
+            slot0.kP = 53.0;
+            slot0.kI = 0.0;
+            slot0.kD = 18.0;
+            slot0.kV = 0.526;
             slot0.kA = 0;
-            slot0.kS = 0;
+            slot0.kS = 1.7;
     
             config.CurrentLimits.SupplyCurrentLimit = 35.0;
     
@@ -31,7 +33,7 @@ public class TurretConstants {
     
             config.Feedback.SensorToMechanismRatio = 43.5;
             
-            config.MotorOutput.NeutralMode = NeutralModeValue.Coast;
+            config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
             config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
     
             config.ClosedLoopGeneral.ContinuousWrap = false;
@@ -39,8 +41,6 @@ public class TurretConstants {
             config.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
             config.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
 
-    
-    
             config.SoftwareLimitSwitch.ForwardSoftLimitThreshold = turretMaxLimit / 360.0;  // +90
 
             config.SoftwareLimitSwitch.ReverseSoftLimitThreshold = turretMinLimit / 360.0;  // - 90

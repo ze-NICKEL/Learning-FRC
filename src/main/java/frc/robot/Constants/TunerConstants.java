@@ -284,7 +284,7 @@ public ZONE getZone(Pose2d currentPose) {
 
         //targetAngle is in radians
 
-        return new Rotation2d(targetAngle - robotPose.getRotation().getRadians());
+        return new Rotation2d(robotPose.getRotation().getRadians() - targetAngle);
     }
 
 

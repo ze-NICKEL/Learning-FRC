@@ -1,7 +1,9 @@
 package frc.robot.subsystems;
 
+import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.VelocityTorqueCurrentFOC;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.networktables.DoublePublisher;
@@ -20,6 +22,8 @@ public class Shooter extends SubsystemBase {
 
     TalonFX leftShooterMotor = new TalonFX(TransferShootConstants.leftShooterMotorID);
     TalonFX rightShooterMotor = new TalonFX(TransferShootConstants.rightShooterMotorID);
+
+    Follower rightShooterFollower = new Follower(leftShooterMotor.getDeviceID(), MotorAlignmentValue.Opposed);
     
     NetworkTable m_table = NetworkTableInstance.getDefault().getTable("Shooter");
 
@@ -45,8 +49,11 @@ public class Shooter extends SubsystemBase {
     Transfer transfer;
 
     public Shooter(CommandSwerveDrivetrain drivetrain, Transfer transfer) {
-        leftShooterMotor.getConfigurator().apply(TransferShootConstants.getShooterMotorConfig(false));
-        rightShooterMotor.getConfigurator().apply(TransferShootConstants.getShooterMotorConfig(true));
+        leftShooterMotor.getConfigurator().apply(TransferShootConstants.getShooterMotorConfig());
+        rightShooterMotor.getConfigurator().apply(TransferShootConstants.getShooterMotorConfig());
+
+        rightShooterMotor.setControl(rightShooterFollower);
+
         this.drivetrain = drivetrain;
         this.transfer = transfer;
     
@@ -98,7 +105,7 @@ public class Shooter extends SubsystemBase {
 
     public void setFlywheelVelRPS(double velocity) {
             leftShooterMotor.setControl(flywheelRequest.withVelocity(velocity));
-            rightShooterMotor.setControl(flywheelRequest.withVelocity(velocity));        
+            //rightShooterMotor.setControl(flywheelRequest.withVelocity(velocity));        
     }
 
     Command setDesiredFlywheel() {

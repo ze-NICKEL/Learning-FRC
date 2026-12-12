@@ -1,21 +1,30 @@
 package frc.robot.subsystems;
 
+import com.ctre.phoenix6.controls.PositionTorqueCurrentFOC;
 import com.ctre.phoenix6.controls.PositionVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
+
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.constants.SwerveConstants;
 import frc.robot.constants.TunerConstants;
 import frc.robot.constants.TurretConstants;
 
 public class Turret extends SubsystemBase {
     private final TalonFX turretMotor = new TalonFX(TurretConstants.turretMotorID);
     
-    private final PositionVoltage positionControl = new PositionVoltage(0);
+    private final PositionTorqueCurrentFOC positionControl = new PositionTorqueCurrentFOC(0);
 
     private final CommandSwerveDrivetrain drivetrain;
     private Translation2d targetPose;
+
+
+
+    
 
     public Turret(CommandSwerveDrivetrain drivetrain) {
         this.drivetrain = drivetrain;
@@ -27,30 +36,24 @@ public class Turret extends SubsystemBase {
     
     }
 
-    @Override
-    public void periodic() {
+@Override
+public void periodic() {
+    
+    Pose2d robotPose = drivetrain.getState().Pose;
+    Translation2d targetPosition = SwerveConstants.redHub;
 
-        targetPose = TunerConstants.getTargetPosition();
-        Pose2d robotPose = drivetrain.getState().Pose;
+    double targetAngleRelativeToXAxis = Math.atan2(targetPosition.getY(), targetPosition.getX());
 
-        Rotation2d relativeTurretAngle =
-            TunerConstants.getTargetAngleRelativeToRobot(robotPose, targetPose);
+    double turretToTarget = robotPose.getRotation().getRadians() - targetAngleRelativeToXAxis;
 
-        //TODO: Get turret motor gear ratio 
-        double targetMotorRotations = relativeTurretAngle.getRotations(); // * TurretConstants.GEAR_RATIO;
+    turretMotor.setControl(positionControl.withPosition(turretToTarget));
 
-        double currentMotorRotations = turretMotor.getPosition().getValueAsDouble();
-        double alternateTarget = targetMotorRotations
-            + (targetMotorRotations < currentMotorRotations ? 1.0 : -1.0);
 
-        // Nearest equivalent rotation
-        if (alternateTarget >= TurretConstants.turretMinLimit / 360.0
-                && alternateTarget <= TurretConstants.turretMaxLimit / 360.0
-                && Math.abs(alternateTarget - currentMotorRotations)
-                    < Math.abs(targetMotorRotations - currentMotorRotations)) {
-            targetMotorRotations = alternateTarget;
-        }
+    SmartDashboard.putNumber("target", turretToTarget);
+    SmartDashboard.putNumber("robotPose", robotPose.getRotation().getRadians());
+    SmartDashboard.putNumber("targetAngle", targetAngleRelativeToXAxis);
+    SmartDashboard.putNumber("turretPosition", turretMotor.getPosition().getValueAsDouble());
 
-        turretMotor.setControl(positionControl.withPosition(targetMotorRotations));
-    }
+}
+
 }
