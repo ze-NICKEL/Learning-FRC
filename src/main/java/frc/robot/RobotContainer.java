@@ -30,21 +30,17 @@ public class RobotContainer {
   //SUBSYSTEMS
   Intake intake = new Intake();
   Transfer transfer = new Transfer();
-
   Shooter shooter = new Shooter(drivetrain, transfer);
-
   Turret turret = new Turret(this.drivetrain);
-  Hood hood = new Hood();
+  Hood hood = new Hood(this.drivetrain);
 
   private final SendableChooser<Command> autoChooser;
-
   private final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
           .withDeadband(0).withRotationalDeadband(0) // Deadband handled manually for better feel
           .withDriveRequestType(DriveRequestType.OpenLoopVoltage); // Use open-loop control for drive motors
 
 
   public RobotContainer() {
-
     NamedCommands.registerCommand("intake", intake.fullIntake());
     NamedCommands.registerCommand("setFlywheelInitial", shooter.setFlywheelInitial());
     NamedCommands.registerCommand("stopShoot", transfer.stopAutoTransfer());
@@ -58,8 +54,6 @@ public class RobotContainer {
 
   private void configureBindings() {
     double[] driverInputs = new double[3];
-
-    CommandSwerveDrivetrain.joyStickPolar(driverInputs, driver);
     
     drivetrain.setDefaultCommand(
       drivetrain.applyRequest(() -> {

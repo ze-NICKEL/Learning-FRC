@@ -20,11 +20,9 @@ public class HoodConstants {
         //already abs value
         double distanceToTarget = MathUtil.clamp(robotPoseTranslation2d.getDistance(TunerConstants.getTargetPosition()), 0.0, 250.0);
         
+        //TODO: Fix hood regression, this is a placeholder
         double targetHoodPosition = Math.pow((-0.42 * distanceToTarget), 2) + (7.15 * distanceToTarget) + 15.8;
-
         return MathUtil.clamp(targetHoodPosition, hoodMinLimit, hoodMaxLimit);
-
-
     }
 
     public static TalonFXConfiguration getHoodMotorConfig() {
