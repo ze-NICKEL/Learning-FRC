@@ -38,45 +38,64 @@ public class Turret extends SubsystemBase {
 
 @Override
 public void periodic() {
-    double finalTurretAngle;
-
 
     Pose2d robotPose = drivetrain.getState().Pose;
+
     Translation2d targetPosition = SwerveConstants.redHub;
 
-    Rotation2d targetAngle = TunerConstants.getTargetAngleRelativeToRobot(
-        robotPose,
-        targetPosition
-    );
+    Rotation2d targetAngle =
+        TunerConstants.getTargetAngleRelativeToRobot(
+            robotPose,
+            targetPosition
+        );
 
     double turretRotations = targetAngle.getRotations();
 
-    turretRotations = MathUtil.clamp(
-    turretRotations,
-    TurretConstants.turretMinLimit / 360.0,
-    TurretConstants.turretMaxLimit / 360.0
-    );
+    double currentRotations =
+        turretMotor.getPosition().getValueAsDouble();
 
-    double secondaryTurretRotation = (360.0 - turretRotations);
+    double minPosition = TurretConstants.turretMinLimit / 360.0;
+    double maxPosition = TurretConstants.turretMaxLimit / 360.0;
 
-    if (turretRotations <= secondaryTurretRotation) {
-        finalTurretAngle = turretRotations;
-    } else {
-        finalTurretAngle = secondaryTurretRotation;
+    double finalTurretAngle = currentRotations;
+    double shortestDistance = Double.POSITIVE_INFINITY;
+
+    for (int i = -1; i <= 1; i++) {
+
+        double candidate = turretRotations + i;
+
+        if (candidate >= minPosition && candidate <= maxPosition) {
+
+            double distance = Math.abs(candidate - currentRotations);
+
+            if (distance < shortestDistance) {
+                shortestDistance = distance;
+                finalTurretAngle = candidate;
+            }
+        }
     }
 
     turretMotor.setControl(
-        positionControl.withPosition(turretRotations)
+        positionControl.withPosition(finalTurretAngle)
     );
 
     SmartDashboard.putNumber("Robot X", robotPose.getX());
     SmartDashboard.putNumber("Robot Y", robotPose.getY());
-    SmartDashboard.putNumber("Robot Heading", robotPose.getRotation().getDegrees());
 
-    SmartDashboard.putNumber("TARGET DEGREE", targetAngle.getDegrees());
-    SmartDashboard.putNumber("CURRENT DEGREES", 
-        turretMotor.getPosition().getValueAsDouble() * 360.0);
-    SmartDashboard.putBoolean("Odometry Valid", drivetrain.isOdometryValid());
+    SmartDashboard.putNumber("Robot Heading",
+        robotPose.getRotation().getDegrees());
+
+    SmartDashboard.putNumber("CURRENT DEGREES",
+        currentRotations * 360.0);
+
+    SmartDashboard.putNumber("FINAL TARGET DEGREES",
+        finalTurretAngle * 360.0);
+
+    SmartDashboard.putNumber("turn degrees",
+        (finalTurretAngle - currentRotations) * 360.0);
+
+    SmartDashboard.putBoolean("Odometry Valid",
+        drivetrain.isOdometryValid());
 }
 
 }
