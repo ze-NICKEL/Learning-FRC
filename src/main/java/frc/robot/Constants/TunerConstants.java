@@ -29,6 +29,7 @@ import com.ctre.phoenix6.swerve.SwerveModuleConstantsFactory;
 
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.apriltag.AprilTagFields;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -238,33 +239,28 @@ public static final Translation2d getTargetPosition() {
 
 public enum ZONE {
     CLOSE,
-    //MEDIUM,
+    MEDIUM,
     FAR
 }
 
 
 public ZONE getZone(Pose2d currentPose) {
 
-    double dx = getTargetPosition().getX() - currentPose.getX();
+    Translation2d robotTranslation2d = currentPose.getTranslation();
+    Translation2d targetPosition = getTargetPosition();
 
-    double dy = getTargetPosition().getY() - currentPose.getY();
+    double distanceToGoal = MathUtil.clamp(robotTranslation2d.getDistance(targetPosition), 0, 200);
 
-    double xsq = Math.pow(dx, 2);
-    double ysq = Math.pow(dy, 2);
-
-
-
-    //TODO: TUNE CLOSE ZONE LOCATION
-    if (Math.sqrt(xsq + ysq) <= 0.9144) {
-        return ZONE.CLOSE;
+    if (distanceToGoal < 95) {
+        return ZONE.CLOSE; 
     }
-    /*else if (Math.sqrt(xsq + ysq) <= 1.8288) {
+    else if (distanceToGoal <140) {
         return ZONE.MEDIUM;
-    }*/
-
+    }
     else {
         return ZONE.FAR;
     }
+    //TODO: TUNE CLOSE ZONE LOCATION  
 }
 
     public Alliance getAlliance() {
