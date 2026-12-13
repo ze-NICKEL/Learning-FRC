@@ -44,12 +44,16 @@ public class RobotContainer {
   public RobotContainer() {
     NamedCommands.registerCommand("intake", intake.autonomousIntake());
     NamedCommands.registerCommand("setFlywheelInitial", shooter.setFlywheelInitial());
-    NamedCommands.registerCommand("stopShoot", transfer.stopAutoTransfer());
+    NamedCommands.registerCommand("stopTransfer", shooter.stopAutonomousTransfer());
     NamedCommands.registerCommand("stopIntake", intake.stopIntake());
     NamedCommands.registerCommand("transfer", transfer.transferCommand());
     NamedCommands.registerCommand("SHOOTSEQUENCE", shooter.autonomousShoot());
+
+    NamedCommands.registerCommand("EndShootAuto", shooter.stopAutonomousShoot());
     autoChooser = AutoBuilder.buildAutoChooser("BlueFirstAuto");
     SmartDashboard.putData("Auto Mode", autoChooser);
+
+
 
     configureBindings();
   }

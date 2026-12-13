@@ -34,11 +34,11 @@ public class Transfer extends SubsystemBase {
     public void transfer() {
         transferMotor.setControl(transferRequest.withVelocity(TransferShootConstants.transferSpeedRPS));
     }
-    public Command stopAutoTransfer() {
+    /*public Command stopAutoTransfer() {
         return Commands.runOnce(() -> {
             transferMotor.setControl(transferRequest.withVelocity(0));
         }, this);
-    }
+    }*/
 
     public void stopTransfer() {
             transferMotor.setControl(transferRequest.withVelocity(0));

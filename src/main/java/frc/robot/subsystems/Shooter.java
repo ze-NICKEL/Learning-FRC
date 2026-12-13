@@ -154,6 +154,20 @@ public class Shooter extends SubsystemBase {
             this);
     }
 
+    public Command stopAutonomousShoot() {
+        return Commands.runOnce(() -> {
+            shootRequested = false;
+            shootAllowed = false;
+        }, this);
+        
+    }
+
+    public Command stopAutonomousTransfer() {
+        return Commands.runOnce(() -> {
+            shootRequested = false;
+        }, this);
+    }
+
 
     public Command stopShootRequest() {
         return Commands.run(() -> {
