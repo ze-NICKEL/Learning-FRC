@@ -28,6 +28,9 @@ public class Turret extends SubsystemBase {
 
     public Turret(CommandSwerveDrivetrain drivetrain) {
         this.drivetrain = drivetrain;
+
+        turretMotor.setPosition(0.0);
+
                 
         // Apply configurations
         turretMotor.getConfigurator().apply(TurretConstants.getTurretMotorConfig());

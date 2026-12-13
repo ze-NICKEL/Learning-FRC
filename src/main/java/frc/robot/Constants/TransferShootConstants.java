@@ -11,7 +11,7 @@ public class TransferShootConstants {
 
     public static final int transferMotorID = 16;
     
-    public static final double transferSpeedRPS = 5;
+    public static final double transferSpeedRPS = 1.5;
 
     public static final int leftShooterMotorID = 19;
     public static final int rightShooterMotorID = 20;

@@ -54,6 +54,9 @@ public class HoodConstants {
             config.SoftwareLimitSwitch.ForwardSoftLimitThreshold = hoodMaxLimit / 360.0;
 
             config.SoftwareLimitSwitch.ReverseSoftLimitThreshold = hoodMinLimit / 360.0;
+
+            config.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
+            config.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
             
             return config;
         }

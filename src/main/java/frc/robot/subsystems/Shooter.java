@@ -130,8 +130,15 @@ public class Shooter extends SubsystemBase {
     public Command setFlywheelInitial() {
         return Commands.runOnce(() -> {
         shootAllowed = true;
-        requestShoot();        
+               
     }, this);
+    }
+
+    public Command autonomousShoot() {
+        return Commands.runOnce(() -> {
+            shootAllowed = true;
+            shootRequested = true;
+        }, this);
     }
 
     public Command changeShootAllowance() {

@@ -5,6 +5,12 @@
     "data": {
       "commands": [
         {
+          "type": "named",
+          "data": {
+            "name": "setFlywheelInitial"
+          }
+        },
+        {
           "type": "path",
           "data": {
             "pathName": "INITIALFIRSTINTAKE"
@@ -44,7 +50,7 @@
         {
           "type": "named",
           "data": {
-            "name": "setFlywheelInitial"
+            "name": "SHOOTSEQUENCE"
           }
         },
         {

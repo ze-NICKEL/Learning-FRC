@@ -46,16 +46,31 @@ public class Intake extends SubsystemBase {
     }
 
     public Command fullIntake() { 
-        return Commands.run(() -> { 
+        return Commands.runEnd(() -> 
+        { 
+            
             leftRetractMotor.setControl(retractRequest.withPosition(IntakeConstants.retractDistance));
-            //rightRetractMotor.setControl(retractRequest.withPosition(IntakeConstants.retractDistance));
-            //leftIntakeMotor.setControl(intakeVelRequest.withVelocity(IntakeConstants.intakeVelocityRPS)); 
-            rightIntakeMotor.setControl(intakeVelRequest.withVelocity(IntakeConstants.intakeVelocityRPS)); 
-        }, this); 
+            //rightRetractMotor.setControl(retractRequest.withPosition(intakeConstants.retractPosition));
+            //leftIntakeMotor.setControl(intakeVelRequest.withVelocity(intakeConstants.intakeSpeedRPS));
+            rightIntakeMotor.setControl(intakeVelRequest.withVelocity(IntakeConstants.intakeVelocityRPS));
+        }, () -> {
+            leftRetractMotor.setControl(retractRequest.withPosition(0));
+            //rightRetractMotor.setControl(retractRequest.withPosition(0));
+            //leftIntakeMotor.setControl(intakeVelRequest.withVelocity(0));
+            rightIntakeMotor.setControl(intakeVelRequest.withVelocity(0));
+        }, this);
+            
     }  
 
-    public Command stopIntake() {
+    public Command autonomousIntake() {
         return Commands.run(() -> {
+            rightIntakeMotor.setControl(intakeVelRequest.withVelocity(IntakeConstants.intakeVelocityRPS));
+            leftRetractMotor.setControl(retractRequest.withPosition(IntakeConstants.retractDistance));
+        }, this);
+    }
+
+    public Command stopIntake() {
+        return Commands.runOnce(() -> {
             leftRetractMotor.setControl(retractRequest.withPosition(0));
             //rightRetractMotor.setControl(retractRequest.withPosition(0));
             //leftIntakeMotor.setControl(intakeVelRequest.withVelocity(0));
