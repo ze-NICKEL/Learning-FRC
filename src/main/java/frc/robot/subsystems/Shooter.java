@@ -10,10 +10,12 @@ import edu.wpi.first.networktables.DoublePublisher;
 import edu.wpi.first.networktables.NetworkTable;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.GenericHID.RumbleType;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.constants.TransferShootConstants;
 import frc.robot.constants.TunerConstants;
 import frc.robot.constants.TunerConstants.ZONE;
@@ -32,6 +34,8 @@ public class Shooter extends SubsystemBase {
 
     double desiredFlwheelRPS = 0;
 
+    TransferShootConstants transferShootConstants = new TransferShootConstants();
+
     boolean inCloseZone = false;
 
     CommandSwerveDrivetrain drivetrain;
@@ -41,15 +45,18 @@ public class Shooter extends SubsystemBase {
     boolean shootAllowed = false;
     boolean shootRequested = false;
 
+    CommandXboxController driver;
+
     Pose2d currentPose;
 
     Transfer transfer;
 
-    public Shooter(CommandSwerveDrivetrain drivetrain, Transfer transfer) {
+    public Shooter(CommandSwerveDrivetrain drivetrain, Transfer transfer, CommandXboxController driver) {
         leftShooterMotor.getConfigurator().apply(TransferShootConstants.getShooterMotorConfig());
         rightShooterMotor.getConfigurator().apply(TransferShootConstants.getShooterMotorConfig());
 
         rightShooterMotor.setControl(rightShooterFollower);
+        this.driver = driver;
 
         this.drivetrain = drivetrain;
         this.transfer = transfer;
@@ -66,20 +73,22 @@ public class Shooter extends SubsystemBase {
 
         ZONE currentZone = tunerConstants.getZone(currentPose);
 
-        if (currentZone == ZONE.CLOSE) {
-            desiredFlwheelRPS = TransferShootConstants.closeZoneVelocity;
-        }
-        else {
-            desiredFlwheelRPS = TransferShootConstants.farZoneVelocity;
-        }
+        double desiredFlywheelRPS = transferShootConstants.getShooterSpeed(currentZone);
 
         m_flywheelVelPub.set(leftShooterMotor.getVelocity().getValueAsDouble());
 
         if (shootAllowed) {
-            setFlywheelVelRPS(desiredFlwheelRPS);
+            setFlywheelVelRPS(desiredFlywheelRPS);
 
             if (shootRequested) {
-                transfer.transfer();
+                if (leftShooterMotor.getVelocity().getValueAsDouble() >= desiredFlywheelRPS * 0.95) {
+                    transfer.transfer();
+                }
+                else {
+                    transfer.stopTransfer();
+                    driver.setRumble(RumbleType.kBothRumble, 1);
+
+                }
             }
             else {
                 transfer.stopTransfer();

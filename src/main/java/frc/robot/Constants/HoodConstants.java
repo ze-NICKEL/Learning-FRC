@@ -22,7 +22,7 @@ public class HoodConstants {
         
         //TODO: Fix hood regression, this is a placeholder
         double targetHoodPosition = Math.pow((-0.42 * distanceToTarget), 2) + (7.15 * distanceToTarget) + 15.8;
-        return MathUtil.clamp(targetHoodPosition, hoodMinLimit, hoodMaxLimit);
+        return MathUtil.clamp(targetHoodPosition, hoodMinLimit, hoodMaxLimit) / 360.0;
     }
 
     public static TalonFXConfiguration getHoodMotorConfig() {

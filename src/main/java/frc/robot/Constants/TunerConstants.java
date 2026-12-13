@@ -36,6 +36,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
+import edu.wpi.first.math.util.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
@@ -251,10 +252,10 @@ public ZONE getZone(Pose2d currentPose) {
 
     double distanceToGoal = MathUtil.clamp(robotTranslation2d.getDistance(targetPosition), 0, 200);
 
-    if (distanceToGoal < 95) {
+    if (distanceToGoal < Units.inchesToMeters(95)) {
         return ZONE.CLOSE; 
     }
-    else if (distanceToGoal <140) {
+    else if (distanceToGoal < Units.inchesToMeters(140)) {
         return ZONE.MEDIUM;
     }
     else {

@@ -31,10 +31,10 @@ public class Intake extends SubsystemBase {
     MotionMagicVoltage retractRequest = new MotionMagicVoltage(0.0);
     public Intake() {
         rightIntakeMotor.getConfigurator().apply(IntakeConstants.getIntakeMotorConfig());
-        leftRetractMotor.getConfigurator().apply(IntakeConstants.getRetractMotorConfiguration());
-        
         leftIntakeMotor.getConfigurator().apply(IntakeConstants.getIntakeMotorConfig());
+
         leftRetractMotor.getConfigurator().apply(IntakeConstants.getRetractMotorConfiguration());
+        rightRetractMotor.getConfigurator().apply(IntakeConstants.getRetractMotorConfiguration());
 
         leftIntakeMotor.setControl(intakeFollower);
         rightRetractMotor.setControl(rightRetractFollower);
@@ -55,7 +55,7 @@ public class Intake extends SubsystemBase {
     }  
 
     public Command stopIntake() {
-        return Commands.run(() -> {
+        return Commands.runOnce(() -> {
             leftRetractMotor.setControl(retractRequest.withPosition(0));
             //rightRetractMotor.setControl(retractRequest.withPosition(0));
             //leftIntakeMotor.setControl(intakeVelRequest.withVelocity(0));

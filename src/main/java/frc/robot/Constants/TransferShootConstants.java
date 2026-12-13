@@ -5,6 +5,8 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
+import frc.robot.constants.TunerConstants.ZONE;
+
 public class TransferShootConstants {
 
     public static final int transferMotorID = 16;
@@ -13,6 +15,19 @@ public class TransferShootConstants {
 
     public static final int leftShooterMotorID = 19;
     public static final int rightShooterMotorID = 20;
+
+    public double getShooterSpeed(ZONE zone) {
+        switch (zone) {
+            case CLOSE:
+                return closeZoneVelocity;
+            case MEDIUM:
+                return mediumZoneVelocity;
+            case FAR:
+                return farZoneVelocity;
+            default:
+                return 0.0;
+        }
+    }
 
 
     public static TalonFXConfiguration getTransferMotorConfig() {
@@ -62,9 +77,9 @@ public class TransferShootConstants {
     }
 
     //TODO: TUNE
-    public static double closeZoneVelocity = 33;
+    public static double closeZoneVelocity = 30;
 
-    //public static double mediumZoneVelocity = 3000;
+    public static double mediumZoneVelocity = 35;
 
     public static double farZoneVelocity = 44;
 
