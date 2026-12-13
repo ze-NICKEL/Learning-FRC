@@ -53,8 +53,6 @@ public class RobotContainer {
     autoChooser = AutoBuilder.buildAutoChooser("BlueFirstAuto");
     SmartDashboard.putData("Auto Mode", autoChooser);
 
-
-
     configureBindings();
   }
 

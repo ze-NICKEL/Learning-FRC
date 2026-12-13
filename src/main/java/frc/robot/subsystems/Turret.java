@@ -22,10 +22,6 @@ public class Turret extends SubsystemBase {
     private final CommandSwerveDrivetrain drivetrain;
     private Translation2d targetPose;
 
-
-
-    
-
     public Turret(CommandSwerveDrivetrain drivetrain) {
         this.drivetrain = drivetrain;
 
@@ -43,7 +39,6 @@ public class Turret extends SubsystemBase {
 public void periodic() {
 
     Pose2d robotPose = drivetrain.getState().Pose;
-
     Translation2d targetPosition = TunerConstants.getTargetPosition();
 
     Rotation2d targetAngle =
