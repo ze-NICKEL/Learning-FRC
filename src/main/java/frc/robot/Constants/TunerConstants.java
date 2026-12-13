@@ -247,7 +247,11 @@ public enum ZONE {
 
 public ZONE getZone(Pose2d currentPose) {
 
-    Translation2d robotTranslation2d = currentPose.getTranslation();
+
+
+    Pose2d shooterPose = currentPose.transformBy(SwerveConstants.robotToShooter);
+    
+    Translation2d robotTranslation2d = shooterPose.getTranslation();
     Translation2d targetPosition = getTargetPosition();
 
     double distanceToGoal = MathUtil.clamp(robotTranslation2d.getDistance(targetPosition), 0, 200);
@@ -274,14 +278,16 @@ public ZONE getZone(Pose2d currentPose) {
     }
 
     public static Rotation2d getTargetAngleRelativeToRobot(Pose2d robotPose,Translation2d targetPosition) {
-        double deltaX = targetPosition.getX() - robotPose.getX();
-        double deltaY = targetPosition.getY() - robotPose.getY();
+        Pose2d shooterPose = robotPose.transformBy(SwerveConstants.robotToShooter);
+        
+        double deltaX = targetPosition.getX() - shooterPose.getX();
+        double deltaY = targetPosition.getY() - shooterPose.getY();
 
         double targetAngle = Math.atan2(deltaY, deltaX);
 
         Rotation2d fieldRelativeAngle = Rotation2d.fromRadians(targetAngle);
 
-        return fieldRelativeAngle.minus(robotPose.getRotation());
+        return fieldRelativeAngle.minus(shooterPose.getRotation());
     }
 
 

@@ -9,6 +9,7 @@ import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -70,17 +71,21 @@ public class RobotContainer {
 
     shooter.setDefaultCommand(shooter.stopShootRequest());
 
-    driver.rightTrigger().whileTrue(intake.fullIntake());
+    driver.rightTrigger()
+        .and(DriverStation::isTeleopEnabled)
+        .whileTrue(intake.fullIntake());
 
-    driver.rightBumper().whileTrue(shooter.requestShoot());
+    driver.rightBumper()
+        .and(DriverStation::isTeleopEnabled)
+        .whileTrue(shooter.requestShoot());
 
-    driver.a().onTrue(shooter.changeShootAllowance());
-  
+    driver.a()
+      .and(DriverStation::isTeleopEnabled)
+      .onTrue(shooter.changeShootAllowance());
 
   }
 
-    /// HELPER FUNCTIONS \\\
-    
+    /// HELPER FUNCTIONS \\\    
 
   public Shooter getShooter() {
     return this.shooter;

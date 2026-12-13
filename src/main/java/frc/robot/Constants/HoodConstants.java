@@ -8,6 +8,7 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.util.Units;
 
 public class HoodConstants {
     public static final int hoodMotorID = 18;
@@ -18,10 +19,10 @@ public class HoodConstants {
     public double getTargetHoodPosition(Pose2d robotPose) {
         Translation2d robotPoseTranslation2d = robotPose.getTranslation();
         //already abs value
-        double distanceToTarget = MathUtil.clamp(robotPoseTranslation2d.getDistance(TunerConstants.getTargetPosition()), 0.0, 250.0);
+        double distanceToTarget = MathUtil.clamp(Units.metersToInches(robotPoseTranslation2d.getDistance(TunerConstants.getTargetPosition())), 0.0, 250.0);
         
         //TODO: Fix hood regression, this is a placeholder
-        double targetHoodPosition = Math.pow((-0.42 * distanceToTarget), 2) + (7.15 * distanceToTarget) + 15.8;
+        double targetHoodPosition = -0.42 * Math.pow(distanceToTarget, 2) + (7.15 * distanceToTarget) + 15.8;
         return MathUtil.clamp(targetHoodPosition, hoodMinLimit, hoodMaxLimit) / 360.0;
     }
 
@@ -42,13 +43,18 @@ public class HoodConstants {
             //config.TorqueCurrent.PeakReverseTorqueCurrent = 0.0;
             config.Feedback.SensorToMechanismRatio = (38.0 /12.0) * (50.0 / 2.0) * (30.0 / 30.0); //NOT ACCURATE RN
     
-            config.MotionMagic.MotionMagicCruiseVelocity = 0.5;
+            /*config.MotionMagic.MotionMagicCruiseVelocity = 0.5;
 
             config.MotionMagic.MotionMagicAcceleration = 1.8;
+            */
             
             config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
             config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 
+            config.SoftwareLimitSwitch.ForwardSoftLimitThreshold = hoodMaxLimit / 360.0;
+
+            config.SoftwareLimitSwitch.ReverseSoftLimitThreshold = hoodMinLimit / 360.0;
+            
             return config;
         }
 }

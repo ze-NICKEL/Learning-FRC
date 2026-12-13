@@ -15,6 +15,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.WaitUntilCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.constants.TransferShootConstants;
 import frc.robot.constants.TunerConstants;
@@ -86,8 +87,11 @@ public class Shooter extends SubsystemBase {
                 }
                 else {
                     transfer.stopTransfer();
-                    driver.setRumble(RumbleType.kBothRumble, 1);
-
+                    if (DriverStation.isTeleopEnabled()) {
+                        driver.setRumble(RumbleType.kBothRumble, 0.5);
+                        new WaitUntilCommand(5);
+                        driver.setRumble(RumbleType.kBothRumble, 0);
+                    }
                 }
             }
             else {
@@ -125,10 +129,8 @@ public class Shooter extends SubsystemBase {
 
     public Command setFlywheelInitial() {
         return Commands.runOnce(() -> {
-
-        setFlywheelVelRPS(TransferShootConstants.autoShootVelocity);
-        transfer.transfer();
-        
+        shootAllowed = true;
+        requestShoot();        
     }, this);
     }
 
