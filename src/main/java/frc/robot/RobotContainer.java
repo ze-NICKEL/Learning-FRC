@@ -30,7 +30,7 @@ public class RobotContainer {
   //SUBSYSTEMS
   Intake intake = new Intake();
   Transfer transfer = new Transfer();
-  Shooter shooter = new Shooter(drivetrain, transfer);
+  Shooter shooter = new Shooter(drivetrain, transfer, driver);
   Turret turret = new Turret(this.drivetrain);
   Hood hood = new Hood(this.drivetrain);
 
