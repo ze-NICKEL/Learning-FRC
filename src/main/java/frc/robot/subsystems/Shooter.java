@@ -78,7 +78,7 @@ public class Shooter extends SubsystemBase {
             setFlywheelVelRPS(desiredFlywheelRPS);
 
             if (shootRequested) {
-                if (true) {
+                if (leftShooterMotor.getVelocity().getValueAsDouble() >= desiredFlywheelRPS * 0.95) {
                     transfer.transfer();
                 }
                 else {
