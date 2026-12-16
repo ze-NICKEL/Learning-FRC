@@ -16,7 +16,7 @@ public class TransferShootConstants {
     public static final int leftShooterMotorID = 19;
     public static final int rightShooterMotorID = 20;
 
-    public double getShooterSpeed(ZONE zone) {
+    public static double getShooterSpeed(ZONE zone) {
         switch (zone) {
             case CLOSE:
                 return closeZoneVelocity;

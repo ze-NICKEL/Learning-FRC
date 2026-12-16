@@ -26,8 +26,8 @@ public class Hood extends SubsystemBase {
     public void periodic() {
         Pose2d robotPose = drivetrain.getState().Pose;
 
-        double targetHoodPosition = hoodConstants.getTargetHoodPosition(robotPose);
-        hoodMotor.setControl(hoodPositionRequest.withPosition(targetHoodPosition));
+        double targetHoodPosition = HoodConstants.getTargetHoodPosition(robotPose);
+        //hoodMotor.setControl(hoodPositionRequest.withPosition(targetHoodPosition));
     }
     
 }

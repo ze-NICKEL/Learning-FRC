@@ -45,6 +45,7 @@ import edu.wpi.first.units.measure.MomentOfInertia;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.Timer;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 
@@ -219,7 +220,7 @@ public class TunerConstants {
         public static final Translation2d blueTargetPosition = 
         
         SwerveConstants.blueHub;
-    ;
+    
 
 //Checks if the alliance is present, and returns correct target position based on alliance color. If no alliance is present, it defaults to blue target position.
 public static final Translation2d getTargetPosition() {
@@ -245,7 +246,7 @@ public enum ZONE {
 }
 
 
-public ZONE getZone(Pose2d currentPose) {
+public static ZONE getZone(Pose2d currentPose) {
 
 
 
@@ -268,12 +269,14 @@ public ZONE getZone(Pose2d currentPose) {
     //TODO: TUNE CLOSE ZONE LOCATION  
 }
 
-    public Alliance getAlliance() {
+    public static Alliance getAlliance() {
         Optional<Alliance> alliance = DriverStation.getAlliance();
         if (alliance.isPresent()) {
+            SmartDashboard.putBoolean("AlliancePresent", true);
             return alliance.get();
+
+
         }
-        // Return a default fallback (e.g., Blue) if the FMS/Driver Station hasn't sent data yet
         return Alliance.Blue; 
     }
 

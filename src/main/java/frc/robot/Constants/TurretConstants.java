@@ -35,7 +35,7 @@ public class TurretConstants {
             config.Feedback.SensorToMechanismRatio = 43.5;
             
             config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-            config.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+            config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
     
             config.ClosedLoopGeneral.ContinuousWrap = false;
 

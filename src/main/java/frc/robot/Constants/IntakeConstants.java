@@ -1,4 +1,5 @@
 package frc.robot.constants;
+
 import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.GravityTypeValue;
@@ -10,8 +11,8 @@ import edu.wpi.first.apriltag.AprilTagPoseEstimator.Config;
 
 public class IntakeConstants {
 
-    public int leftIntakeMotorID = 22;
-    public int rightIntakeMotorID = 21;
+    public static int leftIntakeMotorID = 22;
+    public static int rightIntakeMotorID = 21;
 
     public static double intakeVelocityRPS = 20;
 
@@ -20,7 +21,9 @@ public class IntakeConstants {
     public static int rightRetractID = 15;
 
 
-    public static double retractDistance = -0.15;
+    public static double retractDistance = -0.19;
+
+
     public static TalonFXConfiguration getIntakeMotorConfig() {
         TalonFXConfiguration config = new TalonFXConfiguration();
         Slot0Configs slot0 = config.Slot0;
@@ -71,8 +74,6 @@ public class IntakeConstants {
         config.Feedback.SensorToMechanismRatio = (100.0/15.0) * (60.0/46.0) * (50.0/30.0) * (38.0/12.0);
         
         config.MotorOutput.NeutralMode = NeutralModeValue.Coast;
-        config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
-
         config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 
 

@@ -70,17 +70,19 @@ public class RobotContainer {
 
     
 
-    intake.setDefaultCommand(intake.stopIntake());
+    //intake.setDefaultCommand(intake.stopIntake());
 
     shooter.setDefaultCommand(shooter.stopShootRequest());
 
     driver.rightTrigger()
         .and(DriverStation::isTeleopEnabled)
-        .whileTrue(intake.fullIntake());
+        .whileTrue(intake.fullIntake())
+        .onFalse(intake.stopIntake());
 
     driver.rightBumper()
         .and(DriverStation::isTeleopEnabled)
         .whileTrue(shooter.requestShoot());
+        
 
     driver.a()
       .and(DriverStation::isTeleopEnabled)

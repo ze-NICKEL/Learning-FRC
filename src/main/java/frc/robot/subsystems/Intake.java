@@ -13,11 +13,10 @@ import frc.robot.constants.IntakeConstants;
 
 public class Intake extends SubsystemBase {
 
-    IntakeConstants intakeConstants = new IntakeConstants();
 
     
-    TalonFX rightIntakeMotor = new TalonFX(intakeConstants.rightIntakeMotorID);
-    TalonFX leftIntakeMotor = new TalonFX(intakeConstants.leftIntakeMotorID);
+    TalonFX rightIntakeMotor = new TalonFX(IntakeConstants.rightIntakeMotorID);
+    TalonFX leftIntakeMotor = new TalonFX(IntakeConstants.leftIntakeMotorID);
     TalonFX leftRetractMotor = new TalonFX(IntakeConstants.leftRetractID);
     TalonFX rightRetractMotor = new TalonFX(IntakeConstants.rightRetractID);
 
@@ -36,6 +35,11 @@ public class Intake extends SubsystemBase {
         leftRetractMotor.getConfigurator().apply(IntakeConstants.getRetractMotorConfiguration());
         rightRetractMotor.getConfigurator().apply(IntakeConstants.getRetractMotorConfiguration());
 
+        leftRetractMotor.setPosition(0.0);
+        rightRetractMotor.setPosition(0.0);
+
+
+
         leftIntakeMotor.setControl(intakeFollower);
         rightRetractMotor.setControl(rightRetractFollower);
     }
@@ -46,20 +50,14 @@ public class Intake extends SubsystemBase {
     }
 
     public Command fullIntake() { 
-        return Commands.runEnd(() -> 
+        return Commands.runOnce(() -> 
         { 
             
             leftRetractMotor.setControl(retractRequest.withPosition(IntakeConstants.retractDistance));
-            //rightRetractMotor.setControl(retractRequest.withPosition(intakeConstants.retractPosition));
+            rightRetractMotor.setControl(rightRetractFollower);
             //leftIntakeMotor.setControl(intakeVelRequest.withVelocity(intakeConstants.intakeSpeedRPS));
             rightIntakeMotor.setControl(intakeVelRequest.withVelocity(IntakeConstants.intakeVelocityRPS));
-        }, () -> {
-            leftRetractMotor.setControl(retractRequest.withPosition(0));
-            //rightRetractMotor.setControl(retractRequest.withPosition(0));
-            //leftIntakeMotor.setControl(intakeVelRequest.withVelocity(0));
-            rightIntakeMotor.setControl(intakeVelRequest.withVelocity(0));
-        }, this);
-            
+        });
     }  
 
     public Command autonomousIntake() {
@@ -71,10 +69,9 @@ public class Intake extends SubsystemBase {
 
     public Command stopIntake() {
         return Commands.runOnce(() -> {
-            leftRetractMotor.setControl(retractRequest.withPosition(0));
             //rightRetractMotor.setControl(retractRequest.withPosition(0));
             //leftIntakeMotor.setControl(intakeVelRequest.withVelocity(0));
-            rightIntakeMotor.setControl(intakeVelRequest.withVelocity(0));
+            rightIntakeMotor.setControl(intakeVelRequest.withVelocity(0.0));
         }, this);
     }
 }

@@ -16,7 +16,7 @@ public class HoodConstants {
     public static final double hoodMaxLimit = 158.0;
 
 
-    public double getTargetHoodPosition(Pose2d robotPose) {
+    public static double getTargetHoodPosition(Pose2d robotPose) {
         Translation2d robotPoseTranslation2d = robotPose.getTranslation();
         //already abs value
         double distanceToTarget = MathUtil.clamp(Units.metersToInches(robotPoseTranslation2d.getDistance(TunerConstants.getTargetPosition())), 0.0, 250.0);

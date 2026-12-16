@@ -1,16 +1,14 @@
 package frc.robot.subsystems;
 
 import com.ctre.phoenix6.controls.PositionTorqueCurrentFOC;
-import com.ctre.phoenix6.controls.PositionVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 
-import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.constants.SwerveConstants;
 import frc.robot.constants.TunerConstants;
 import frc.robot.constants.TurretConstants;
 
@@ -93,6 +91,13 @@ public void periodic() {
 
     SmartDashboard.putBoolean("Odometry Valid",
         drivetrain.isOdometryValid());
+
+
+    SmartDashboard.putNumber("HubX", TunerConstants.getTargetPosition().getX());
+    SmartDashboard.putNumber("HubX", TunerConstants.getTargetPosition().getY());
+
+    SmartDashboard.putBoolean("IsRed", TunerConstants.getAlliance() == Alliance.Red);
+
 }
 
 }

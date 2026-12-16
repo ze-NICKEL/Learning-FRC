@@ -20,7 +20,6 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.constants.TransferShootConstants;
 import frc.robot.constants.TunerConstants;
 import frc.robot.constants.TunerConstants.ZONE;
-
 public class Shooter extends SubsystemBase {
 
     TalonFX leftShooterMotor = new TalonFX(TransferShootConstants.leftShooterMotorID);
@@ -35,13 +34,10 @@ public class Shooter extends SubsystemBase {
 
     double desiredFlwheelRPS = 0;
 
-    TransferShootConstants transferShootConstants = new TransferShootConstants();
 
     boolean inCloseZone = false;
 
     CommandSwerveDrivetrain drivetrain;
-
-    TunerConstants tunerConstants = new TunerConstants();
 
     boolean shootAllowed = false;
     boolean shootRequested = false;
@@ -72,9 +68,9 @@ public class Shooter extends SubsystemBase {
 
         if (DriverStation.isTeleopEnabled()) {
 
-        ZONE currentZone = tunerConstants.getZone(currentPose);
+        ZONE currentZone = TunerConstants.getZone(currentPose);
 
-        double desiredFlywheelRPS = transferShootConstants.getShooterSpeed(currentZone);
+        double desiredFlywheelRPS = TransferShootConstants.getShooterSpeed(currentZone);
 
         m_flywheelVelPub.set(leftShooterMotor.getVelocity().getValueAsDouble());
 
@@ -82,7 +78,7 @@ public class Shooter extends SubsystemBase {
             setFlywheelVelRPS(desiredFlywheelRPS);
 
             if (shootRequested) {
-                if (leftShooterMotor.getVelocity().getValueAsDouble() >= desiredFlywheelRPS * 0.95) {
+                if (true) {
                     transfer.transfer();
                 }
                 else {
