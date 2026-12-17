@@ -20,12 +20,12 @@ public class TurretConstants {
     
             Slot0Configs slot0 = config.Slot0;
     
-            slot0.kP = 53.0;
+            slot0.kP = 150.0;
             slot0.kI = 0.0;
             slot0.kD = 18.0;
-            slot0.kV = 0.526;
+            slot0.kV = 0.5260000228881836;
             slot0.kA = 0;
-            slot0.kS = 1.7;
+            slot0.kS = 1.7001953125;
     
             config.CurrentLimits.SupplyCurrentLimit = 35.0;
     

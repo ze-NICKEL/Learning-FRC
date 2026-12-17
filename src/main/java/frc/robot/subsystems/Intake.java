@@ -1,6 +1,7 @@
 package frc.robot.subsystems;
 
 import com.ctre.phoenix6.controls.Follower;
+import com.ctre.phoenix6.controls.MotionMagicTorqueCurrentFOC;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.controls.VelocityTorqueCurrentFOC;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -27,7 +28,7 @@ public class Intake extends SubsystemBase {
     VelocityTorqueCurrentFOC intakeVelRequest = new VelocityTorqueCurrentFOC(0.0);
 
 
-    MotionMagicVoltage retractRequest = new MotionMagicVoltage(0.0);
+    MotionMagicTorqueCurrentFOC retractRequest = new MotionMagicTorqueCurrentFOC(0.0);
     public Intake() {
         rightIntakeMotor.getConfigurator().apply(IntakeConstants.getIntakeMotorConfig());
         leftIntakeMotor.getConfigurator().apply(IntakeConstants.getIntakeMotorConfig());
@@ -57,6 +58,7 @@ public class Intake extends SubsystemBase {
             rightRetractMotor.setControl(rightRetractFollower);
             //leftIntakeMotor.setControl(intakeVelRequest.withVelocity(intakeConstants.intakeSpeedRPS));
             rightIntakeMotor.setControl(intakeVelRequest.withVelocity(IntakeConstants.intakeVelocityRPS));
+            leftIntakeMotor.setControl(intakeFollower);
         });
     }  
 

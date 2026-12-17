@@ -14,11 +14,11 @@ public class IntakeConstants {
     public static int leftIntakeMotorID = 22;
     public static int rightIntakeMotorID = 21;
 
-    public static double intakeVelocityRPS = 20;
+    public static double intakeVelocityRPS = -20;
 
 
-    public static int leftRetractID = 14;
-    public static int rightRetractID = 15;
+    public static int leftRetractID = 44;
+    public static int rightRetractID = 55;
 
 
     public static double retractDistance = -0.19;
@@ -28,16 +28,15 @@ public class IntakeConstants {
         TalonFXConfiguration config = new TalonFXConfiguration();
         Slot0Configs slot0 = config.Slot0;
 
-        slot0.kP = 15.0;
+        slot0.kP = 13.0;
         slot0.kI = 0.0;
-        slot0.kD = 0.0;
+        slot0.kD = 0.6;
         slot0.kS = 0.0;
-        slot0.kV = 10.0;
+        slot0.kV = 2.0;
         slot0.kA = 0.0;
 
         //config.CurrentLimits.SupplyCurrentLimit = 50.0;
 
-        config.TorqueCurrent.PeakReverseTorqueCurrent = 0.0;
 
         config.Feedback.SensorToMechanismRatio = 1.5;
         
@@ -67,9 +66,6 @@ public class IntakeConstants {
         config.MotionMagic.MotionMagicCruiseVelocity = 3.0;
 
         config.MotionMagic.MotionMagicAcceleration = 9.0;
-
-
-        config.TorqueCurrent.PeakReverseTorqueCurrent = 0.0;
 
         config.Feedback.SensorToMechanismRatio = (100.0/15.0) * (60.0/46.0) * (50.0/30.0) * (38.0/12.0);
         
